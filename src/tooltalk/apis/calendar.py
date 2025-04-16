@@ -53,6 +53,7 @@ class CreateEvent(API):
         },
         "event_type": {
             "type": "string",
+            "enum": ['meeting', 'event'],
             "description": "The type of the event, either 'meeting' or 'event'.",
             "required": True,
         },
