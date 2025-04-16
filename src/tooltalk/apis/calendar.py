@@ -48,7 +48,6 @@ class CreateEvent(API):
     parameters = {
         'name': {
             'type': "string",
-            "enum": ['meeting', 'event'],
             'description': 'The name of the event.',
             "required": True
         },
