@@ -304,8 +304,6 @@ class ModifyEvent(API):
         if event_id not in self.database[username]:
             raise APIException(f"Event {event_id} not found.")
         event = self.database[username][event_id]
-        if new_name is not None:
-            event["name"] = new_name
         if new_start_time is not None:
             if new_end_time is None:
                 raise APIException("new_end_time must be provided if new_start_time is provided.")
@@ -322,6 +320,8 @@ class ModifyEvent(API):
             if new_start_time is None:
                 raise APIException("new_start_time must be provided if new_end_time is provided.")
             event["end_time"] = new_end_time
+        if new_name is not None:
+            event["name"] = new_name
         if new_description is not None:
             event["description"] = new_description
         if new_location is not None:
