@@ -89,7 +89,7 @@ class AddReminder(API):
             if key not in prediction["request"]["parameters"]:
                 return False
             predict_value = prediction["request"]["parameters"][key]
-            if key == "due_date":
+            if key == "due_date" and predict_value is not None and value is not None:
                 # just check if date is valid, ignore time
                 predict_date = datetime.strptime(predict_value, "%Y-%m-%d %H:%M:%S")
                 true_date = datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
