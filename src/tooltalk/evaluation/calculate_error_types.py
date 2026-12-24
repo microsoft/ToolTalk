@@ -25,7 +25,7 @@ def main():
     args = parser.parse_args()
 
     # over-trigger if bad action occurs in turn with no ground truth
-    # bad planning occurs if function in ground truth does not appear in predictions for same turn
+    # bad planning includes calling a required tool too few times in a turn
     # bad usage if function in ground truth appears in predictions for same turn but is incorrectly called
     over_trigger_count = 0
     bad_planning_count = 0
@@ -67,7 +67,7 @@ def main():
             prediction_names = Counter(prediction["request"]["api_name"] for prediction in bad_predictions)
             if ground_truth_names.keys() == prediction_names.keys():
                 for name, count in ground_truth_names.items():
-                    if count < prediction_names[name]:
+                    if count > prediction_names[name]:
                         # didn't call tool enough times
                         bad_planning_count += 1
                         break
